@@ -726,7 +726,7 @@ function bindSoonForm(){
   const f=$("#nf"); if(!f) return;
   const pr = productBySlug(state.slug);
   bindLeadForm(f, ()=>({source:"coming_soon", product:pr.slug, product_label:plain(pr.label),
-      make: state.car.make || (pr.slug==="rivian" ? "Rivian" : "Tesla"), model: state.car.model || "", year: state.car.year || "", fit:"", ...cartSummary()}),
+      make: state.car.make || (pr.slug==="rivian" ? "Rivian" : "Tesla"), model: state.car.model || plain(pr.card).replace(/^Rivian /,""), year: state.car.year || "", fit:"", ...cartSummary()}),
     ()=>{ f.innerHTML = `<b>Thanks. We'll email you when it's ready.</b><p style="margin:4px 0 0">One email, when the Tidy Spot for your car is ready.</p>`; });
 }
 function renderGallery(){
