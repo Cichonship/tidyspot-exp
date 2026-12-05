@@ -5,7 +5,7 @@ const CONFIG = {
   posthogHost: "https://us.i.posthog.com", // US region
   metaPixelId: "",                         // Meta Events Manager > dataset (pixel) ID
   leadEndpoint: "",                        // Google Apps Script web app URL (see apps-script/README)
-  contactEmail: ""                         // shown on the privacy page, e.g. hello@yourdomain.com
+  contactEmail: "tabhopapp@gmail.com"       // shown on the privacy page, e.g. hello@yourdomain.com
 };
 
 (function(){

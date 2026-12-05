@@ -320,7 +320,7 @@ body.cart-open .drawer{transform:none}
   <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
 </svg>
 
-<div class="ann">Fast, free shipping · Free 60-day returns</div>
+<div class="ann">Free shipping · Free 30-day returns</div>
 
 <header class="site">
   <div class="hdr">
@@ -468,8 +468,8 @@ const carComplete = ()=> state.car.make && state.car.model && state.car.year;
 
 /* ---------- views ---------- */
 const trustHTML = `<div class="trust"><div class="wrap">
-  <div class="i">${icon("truck",22)}Fast, free shipping</div>
-  <div class="i">${icon("ret",22)}Free 60-day returns</div>
+  <div class="i">${icon("truck",22)}Free shipping</div>
+  <div class="i">${icon("ret",22)}Free 30-day returns</div>
   <div class="i">${icon("check",22)}No tape, no tools</div>
   <div class="i">${icon("up",22)}Lifts out to empty</div>
 </div></div>`;
@@ -482,8 +482,8 @@ const FAQ = [
   ["How do I clean it?", "Rinse it out with water and let it dry. It's not dishwasher safe."],
   ["Will it smell?", "It's made for dry stuff like wrappers, tissues and receipts. It's covered, and it lifts out to empty or rinse."],
   ["Where is it made?", "Tidy Spot is designed and printed in Oakland, California."],
-  ["Is shipping free?", "Yes, fast and free to the continental U.S. Alaska and Hawaii pay a shipping &amp; handling charge, shown at checkout."],
-  ["What if I don't like it?", "Send it back within 60 days for your money back. Returns are free, no questions asked."]
+  ["Is shipping free?", "Yes, free to the continental U.S. Alaska and Hawaii pay a shipping &amp; handling charge, shown at checkout."],
+  ["What if I don't like it?", "Send it back within 30 days for your money back. Returns are free, no questions asked."]
 ];
 const faqHTML = (items=FAQ)=> items.map(([q,a])=>`<details><summary>${q}</summary><div class="a">${a}</div></details>`).join("");
 
@@ -573,10 +573,9 @@ function accHTML(pr){
     <li>Lift the trash can out.</li><li>Rinse it with water. Not dishwasher safe.</li><li>Let it dry and drop it back in.</li>
   </ol></div></details>
   <details><summary>Shipping &amp; returns</summary><div class="a"><dl class="kv">
-    <div><dt>Shipping</dt><dd>Fast and free to the continental U.S.</dd></div>
-    <div><dt>Ships</dt><dd>Usually within 2 business days</dd></div>
+    <div><dt>Shipping</dt><dd>Free to the continental U.S.</dd></div>
     <div><dt>Alaska &amp; Hawaii</dt><dd>Shipping &amp; handling at checkout</dd></div>
-    <div><dt>Returns</dt><dd>Free within 60 days. No questions asked.</dd></div>
+    <div><dt>Returns</dt><dd>Free within 30 days. No questions asked.</dd></div>
   </dl></div></details>`;
 }
 
@@ -605,7 +604,7 @@ function viewProduct(slug){
   }
   return top + `
         <div class="price">$59</div>
-        <div class="ship">Fast, free shipping · Free 60-day returns</div>
+        <div class="ship">Free shipping · Free 30-day returns</div>
         <ul class="hl">
           <li><b>High-capacity trash can</b> with a covered lid that keeps trash out of sight.</li>
           <li><b>Quiet, anti-slip TPU mat</b> so your things don't slide or rattle.</li>
@@ -654,7 +653,7 @@ function viewShop(){
 }
 
 function viewFAQ(){ return `<div class="page"><h1>Questions.</h1><div class="faq" style="margin-top:0">${faqHTML()}</div></div>`; }
-function viewShipping(){ return `<div class="page"><h1>Shipping.</h1><h2>Fast, free shipping.</h2><p>Free shipping on every order to the continental U.S. Orders usually ship within 2 business days, and most arrive within a few days after that, depending on where you are.</p><p>Shipping to Alaska and Hawaii is available, with a shipping &amp; handling charge shown at checkout.</p></div>`; }
+function viewShipping(){ return `<div class="page"><h1>Shipping.</h1><h2>Free shipping.</h2><p>Free shipping on every order to the continental U.S. You'll get a tracking link by email as soon as your order ships.</p><p>Shipping to Alaska and Hawaii is available, with a shipping &amp; handling charge shown at checkout.</p></div>`; }
 function viewPrivacy(){
   const contact = TS.config.contactEmail ? `<a href="mailto:${TS.config.contactEmail}">${TS.config.contactEmail}</a>` : "the email address we write to you from";
   return `<div class="page"><h1>Privacy.</h1>
@@ -672,7 +671,7 @@ function viewPrivacy(){
   <p>Every email we send has a way to unsubscribe. To see or delete what we have about you, write to ${contact}. California residents have the right to know, delete and correct their personal information, and we don't sell or share it for cross-context behavioral advertising beyond measuring our own ads.</p>
 </div>`;
 }
-function viewReturns(){ return `<div class="page"><h1>Returns.</h1><h2>Free returns, no questions asked.</h2><p>If it's not right for you, send it back within 60 days and get your money back. We'll cover the return shipping.</p></div>`; }
+function viewReturns(){ return `<div class="page"><h1>Returns.</h1><h2>Free returns, no questions asked.</h2><p>If it's not right for you, send it back within 30 days and get your money back. We'll cover the return shipping.</p></div>`; }
 
 /* ---------- interactions ---------- */
 function bindSelectors(){
@@ -773,7 +772,7 @@ function renderCart(){
     body.innerHTML = `<div class="empty">Your cart is empty.<br><br><a href="#/shop" data-close-cart><button class="btn pill">Find yours</button></a></div>`;
     foot.innerHTML = ""; bindClose(); return;
   }
-  body.innerHTML = `<div class="free">You get <b>fast, free shipping</b> and <b>free 60-day returns</b>.</div>` +
+  body.innerHTML = `<div class="free">You get <b>free shipping</b> and <b>free 30-day returns</b>.</div>` +
     state.cart.map((l,i)=>`<div class="line"><div class="th"><img class="mul" src="img/p01.jpg?v=dec4b" alt=""></div>
       <div><b>Tidy Spot Trash Can with Organizer Tray</b><small>For ${l.label || ("your " + carNameYearFirst(l.car))}</small>
       <div style="display:flex;align-items:center;justify-content:space-between"><div><span class="qty"><button data-q="-1" data-i="${i}" aria-label="Less">−</button><span>${l.qty}</span><button data-q="1" data-i="${i}" aria-label="More">+</button></span><button class="rm" data-rm="${i}">Remove</button></div><b>$${PRICE*l.qty}</b></div></div></div>`).join("");
