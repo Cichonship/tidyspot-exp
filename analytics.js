@@ -1,7 +1,7 @@
 /* Tidy Spot experiment: analytics, ad pixel and email capture.
    Fill in CONFIG, then deploy. Anything left blank is skipped. */
 const CONFIG = {
-  posthogKey: "",                          // PostHog project API key, starts with phc_
+  posthogKey: "phc_mPYCXdPpEWsaViACvagaBXy5QwZ9n6T8sfMb6ubFhVhz",                          // PostHog project API key, starts with phc_
   posthogHost: "https://us.i.posthog.com", // US region
   metaPixelId: "",                         // Meta Events Manager > dataset (pixel) ID
   leadEndpoint: "",                        // Google Apps Script web app URL (see apps-script/README)
