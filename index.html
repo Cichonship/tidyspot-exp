@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidy Spot · Trash Can with Organizer Tray for Tesla</title>
+<link rel="icon" href="img/mark.png">
+<meta name="robots" content="noindex">
+<meta name="description" content="A trash can for your Tesla, with a tray that keeps your AirPods, sunglasses and key card in reach but out of sight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--char:#202830;--blue:#32B9ED;--stone:#ECEBE9;--grey:#4a525a;--line:#e3e3e3;--max:1180px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Inter Tight",system-ui,sans-serif;color:var(--char);background:#fff;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+button{font:inherit;cursor:pointer}
+.mul{mix-blend-mode:multiply;filter:brightness(1.045)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+.need{background:#fff2b3;color:#5c4a00;font-size:.8em;font-weight:600;padding:1px 6px;border-radius:4px;white-space:nowrap}
+body.hide-need .need{display:none}
+
+/* prototype bar */
+.proto{background:#fff8d6;border-bottom:1px solid #eadb8f;font-size:12.5px;color:#5c4a00;display:flex;gap:16px;justify-content:center;align-items:center;padding:6px 12px;flex-wrap:wrap}
+.proto label{display:flex;gap:6px;align-items:center;cursor:pointer}
+
+/* header */
+.ann{background:var(--char);color:#fff;text-align:center;font-size:13px;padding:8px 12px}
+header.site{position:sticky;top:0;z-index:50;padding:12px 20px;pointer-events:none}
+.hdr{pointer-events:auto;max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-radius:999px;padding:10px 14px 10px 22px;box-shadow:0 1px 0 rgba(32,40,48,.06),0 4px 18px rgba(32,40,48,.06)}
+.hdr .logo img{height:24px}
+.hdr nav{display:flex;gap:28px;font-size:15px;font-weight:500}
+.hdr nav a{text-decoration:none}
+.hdr nav a:hover{color:#000;text-decoration:underline;text-underline-offset:4px}
+.cartbtn{display:flex;align-items:center;gap:8px;border:0;background:var(--char);color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+.cartbtn .n{background:var(--blue);color:var(--char);border-radius:999px;min-width:20px;height:20px;font-size:12px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.burger{display:none;border:0;background:none;padding:6px}
+
+/* hero */
+.hero{background:var(--stone);margin-top:-76px;padding:120px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:16px}
+.hero h1{font-size:clamp(38px,5vw,62px);line-height:1.02;font-weight:600;letter-spacing:-.025em}
+.hero .sub{margin:18px 0 26px;font-size:18px;color:var(--grey);max-width:480px}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 2px 14px rgba(32,40,48,.07);max-width:520px}
+.card .t{font-size:14px;font-weight:600;margin-bottom:10px}
+.fine{font-size:14px;color:#5a626a;margin-top:14px}
+.fine b{color:var(--char)}
+
+/* selector */
+.sel{display:flex;gap:8px;flex-wrap:wrap}
+.sel select{flex:1 1 110px;min-width:0;height:46px;border-radius:12px;border:1px solid #cfcfcf;background:#fff;color:var(--char);font:inherit;font-size:15px;padding:0 10px}
+.sel select:disabled{color:#a3a8ad;background:#f6f6f6}
+.btn{height:46px;border:0;border-radius:12px;padding:0 22px;font-weight:600;font-size:15px;background:var(--char);color:#fff}
+.btn:hover{background:#0f151b}
+.btn.blue{background:var(--blue);color:var(--char)}
+.btn.pill{border-radius:999px}
+.result{font-size:14px;margin-top:10px;min-height:0}
+.result:empty{display:none}
+
+/* trust */
+.trust{background:var(--char);color:#fff}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust div.i{padding:20px 10px;font-size:15px;font-weight:600;text-align:center;border-left:1px solid #39434d}
+.trust div.i:first-child{border-left:0}
+.trust svg{display:block;margin:0 auto 8px;color:var(--blue)}
+
+/* sections */
+section.s{padding:84px 0}
+.center{text-align:center}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08;font-weight:600;letter-spacing:-.02em}
+.lead{color:var(--grey);font-size:18px;max-width:640px;margin:16px auto 0}
+
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;text-align:left}
+.f{background:var(--stone);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.f .im{aspect-ratio:1/.8;overflow:hidden}
+.f .im img{width:100%;height:100%;object-fit:cover}
+.im3d{position:relative;background:var(--stone)}
+.im3d model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent}
+.im3d .hint3d{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(255,255,255,.92);color:var(--char);font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.f .tx{padding:18px 22px 22px}
+.f b{display:block;font-size:19px;line-height:1.2;margin-bottom:6px;font-weight:600}
+.f span{font-size:15px;color:var(--grey)}
+.f.ico .im{display:flex;align-items:center;justify-content:center;background:#e3e2df}
+.f.wide{grid-column:span 2;flex-direction:row}
+.f.wide .im{flex:1.1;aspect-ratio:auto}
+.f.wide .tx{flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px}
+.f.wide b{font-size:24px}
+.f.full{grid-column:1/-1}
+.f.full .im{flex:1;height:300px}
+.f.full .im img{object-fit:contain;padding:18px}
+
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.specs .im{background:var(--stone);border-radius:22px;overflow:hidden}
+.spec-row{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.spec-row div{padding:20px 10px;text-align:center;border-left:1px solid var(--line)}
+.spec-row div:first-child{border-left:0}
+.spec-row b{display:block;font-size:24px;font-weight:600;letter-spacing:-.01em}
+.spec-row span{font-size:14px;color:#5a626a}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;text-align:left}
+.step{background:var(--stone);border-radius:20px;padding:14px}
+.step img{border-radius:14px}
+.step b{display:block;margin:12px 6px 2px;font-size:18px}
+.step span{display:block;margin:0 6px 6px;font-size:15px;color:#5a626a}
+
+.faq{max-width:760px;margin:30px auto 0;text-align:left}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:18px 4px;font-weight:600;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:22px;font-weight:400;transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg)}
+details .a{padding:0 4px 18px;color:var(--grey);font-size:15.5px}
+details .a ul{margin:6px 0 0;padding-left:20px}
+
+.final{background:var(--char);color:#fff;text-align:center;padding:80px 0}
+.final h2{color:#fff;max-width:760px;margin:0 auto}
+.final .btn{margin-top:26px}
+
+footer{padding:40px 0 30px;border-top:1px solid var(--line);font-size:14px;color:#5a626a}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer img{height:22px;margin-bottom:12px}
+footer h4{margin:0 0 10px;color:var(--char);font-size:14px}
+footer a{display:block;text-decoration:none;margin:4px 0}
+footer a:hover{text-decoration:underline}
+footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:13px}
+
+/* product page */
+.crumbs{font-size:13px;color:#6a737b;padding:4px 0 18px}
+.crumbs a{text-decoration:none}
+.pdp{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;padding-bottom:70px;align-items:start}
+.gal{position:sticky;top:96px}
+.gal .main{position:relative;border-radius:24px;overflow:hidden;background:var(--stone);aspect-ratio:1/1}
+.gal .main img{width:100%;height:100%;object-fit:cover}
+.gal .cap{position:absolute;left:22px;top:20px;right:22px}
+.gal .cap b{display:block;font-size:22px;font-weight:600}
+.gal .cap span{font-size:15px;color:var(--grey)}
+.gal .cap span strong{color:var(--char)}
+.gal .arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:18px}
+.gal .prev{left:14px}.gal .next{right:14px}
+.thumbs{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:10px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;background:var(--stone)}
+.thumbs button[aria-current=true]{border-color:var(--char)}
+.thumbs img{mix-blend-mode:multiply;filter:brightness(1.045);aspect-ratio:1/1;object-fit:cover}
+.thumbs button{position:relative}
+.thumbs .b3d{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center}
+.thumbs .b3d span{background:#fff;color:var(--char);font-size:11px;font-weight:800;padding:3px 7px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.gal model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent}
+.gal .hint3d{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(255,255,255,.92);color:var(--char);font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.gal .ar3d{position:absolute;right:18px;top:18px;border:0;background:#fff;color:var(--char);font:600 13px/1 inherit;font-family:inherit;padding:9px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.thumbs .fitthumb{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;aspect-ratio:1/1;color:var(--char)}
+.bb .pre{font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--blue);display:inline-block}
+.bb h1{font-size:34px;line-height:1.1;font-weight:600;letter-spacing:-.02em;margin:10px 0 12px}
+.hl{list-style:none;margin:0 0 26px;padding:0;font-size:16.5px;line-height:1.4}
+.hl li{position:relative;padding:7px 0 7px 30px;color:var(--grey)}
+.hl li b{color:var(--char);font-weight:600}
+.hl li:before{content:"";position:absolute;left:0;top:10px;width:18px;height:18px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23202830' stroke-width='3'/%3E%3C/svg%3E") center/12px no-repeat}
+.bb .price{font-size:30px;font-weight:700}
+.bb .ship{font-size:15px;color:#5a626a;margin:2px 0 18px}
+.bb .open{font-size:18px;font-weight:600;margin-bottom:16px}
+.bb .lbl{font-size:14px;font-weight:600;margin-bottom:8px}
+.atc{width:100%;height:56px;border:0;border-radius:999px;font-weight:600;font-size:17px;margin-top:14px;background:var(--char);color:#fff}
+.atc:hover{background:#0f151b}
+.atc:disabled{background:#c5c9cc;cursor:not-allowed}
+.fit{font-size:14.5px;margin-top:10px;text-align:center;min-height:22px}
+.fit.ok:before{content:"✓ ";color:#1592c4;font-weight:700}
+.notify{margin-top:14px;border:1px solid #d9dde0;border-radius:18px;padding:18px}
+.notify b{font-size:17px}
+.notify p{color:#5a626a;font-size:15px;margin:4px 0 12px}
+.notify form{display:flex;gap:8px}
+.notify input{flex:1;height:46px;border:1px solid #cfcfcf;border-radius:12px;padding:0 12px;font:inherit}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.mini div{background:var(--stone);border-radius:14px;padding:12px 6px;text-align:center;font-size:13px;font-weight:600;line-height:1.25}
+.mini svg{display:block;margin:0 auto 6px;color:var(--blue)}
+.bul{margin:24px 0 0;padding:0;list-style:none;font-size:15.5px}
+.bul li{padding:12px 0;border-top:1px solid var(--line);color:var(--grey)}
+.bul li b{color:var(--char)}
+.pdp-acc{margin-top:16px}
+.pdp-acc summary{font-size:16px}
+.kv{margin:0;padding:0 0 10px}
+.kv div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:9px 0;border-top:1px solid #efefef;font-size:15px;line-height:1.4}
+.kv div:first-child{border-top:0}
+.kv dt{font-weight:600;color:var(--char)}
+.kv dd{margin:0;color:var(--grey)}
+.kv-note{font-size:14px;color:#6a737b;margin:4px 0 14px;line-height:1.45}
+.lines,details .a ul.lines,details .a ol.lines{list-style:none;margin:0;padding:0 0 10px}
+.lines li{padding:9px 0;border-top:1px solid #efefef;font-size:15px;color:var(--grey)}
+.lines li:first-child{border-top:0}
+.lines.num{counter-reset:n}
+.lines.num li{counter-increment:n;display:flex;gap:12px}
+.lines.num li:before{content:counter(n);flex:none;width:22px;height:22px;border-radius:50%;background:var(--stone);color:var(--char);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.soon{display:inline-block;background:var(--stone);color:var(--char);font-weight:700;font-size:15px;padding:6px 14px;border-radius:999px;margin:4px 0 14px}
+.dim{filter:grayscale(1) opacity(.5)}
+.soon-ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.soon-ov span{background:rgba(255,255,255,.9);color:var(--char);font-weight:800;font-size:clamp(22px,3vw,32px);letter-spacing:-.02em;padding:12px 26px;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.fitpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fitpick button{border:1.5px solid #cfcfcf;background:#fff;border-radius:14px;padding:12px 14px;font-family:inherit;font-weight:600;font-size:16px;line-height:1.2;text-align:left;color:var(--char);cursor:pointer}
+.fitpick button small{display:block;font-weight:400;font-size:13px;color:#6a737b;margin-top:2px}
+.fitpick button[aria-pressed=true]{border-color:var(--char);box-shadow:inset 0 0 0 1px var(--char)}
+.fitnote{font-size:13.5px;color:#5a626a;text-align:center;margin-top:6px}
+.other{font-size:14px;color:#6a737b;text-align:center;margin:10px 0 0}
+.other a{color:inherit}
+.shop-sub{font-size:24px;letter-spacing:-.01em;margin:60px 0 4px}
+.shop-subp{color:#6a737b;margin:0}
+.satc{display:none}
+.soon-p{font-size:16.5px;color:var(--grey);margin-bottom:18px;max-width:460px}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--stone)}
+.ph svg{width:72%;height:auto}
+.ph .t{font-weight:600;font-size:17px}
+.ph .s{font-size:13px;color:#6a737b;margin-top:-10px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.pc{text-decoration:none;display:block}
+.pc .im{position:relative;aspect-ratio:1/1;border-radius:20px;overflow:hidden;background:var(--stone)}
+.pc .im img{width:100%;height:100%;object-fit:cover}
+.pc b{display:block;margin-top:10px;font-size:15.5px;line-height:1.25}
+.pc span{font-size:14px;color:var(--grey)}
+.pc:hover b{text-decoration:underline}
+@media (max-width:860px){.grid{grid-template-columns:1fr 1fr}.kv div{grid-template-columns:120px 1fr}}
+.desc{background:var(--stone)}
+.desc .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-top:70px;padding-bottom:70px}
+.desc p{color:var(--grey);font-size:17px;margin-top:14px}
+
+/* pages */
+.page{max-width:760px;margin:0 auto;padding:30px 32px 90px}
+.page h1{font-size:44px;line-height:1.05;font-weight:600;letter-spacing:-.02em;margin-bottom:22px}
+.page h2{font-size:24px;margin:32px 0 10px}
+.page p{color:var(--grey);font-size:17px;margin:10px 0}
+
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(15,21,27,.4);opacity:0;pointer-events:none;transition:opacity .25s;z-index:90}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:100;transform:translateX(100%);transition:transform .3s ease;display:flex;flex-direction:column}
+body.cart-open .scrim{opacity:1;pointer-events:auto}
+body.cart-open .drawer{transform:none}
+.drawer .top{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.drawer .top b{font-size:20px}
+.x{border:0;background:none;font-size:26px;line-height:1}
+.drawer .body{flex:1;overflow:auto;padding:20px 22px}
+.free{background:var(--stone);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:18px}
+.free b{color:var(--char)}
+.line{display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:start;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.line .th{background:var(--stone);border-radius:12px;overflow:hidden}
+.line b{font-size:15px;line-height:1.25;display:block}
+.line small{color:#6a737b;font-size:13px;display:block;margin:2px 0 10px}
+.qty{display:inline-flex;align-items:center;border:1px solid #cfcfcf;border-radius:999px}
+.qty button{border:0;background:none;width:34px;height:34px;font-size:18px}
+.qty span{min-width:22px;text-align:center;font-weight:600}
+.rm{border:0;background:none;color:#6a737b;font-size:13px;text-decoration:underline;margin-left:12px}
+.empty{color:#6a737b;text-align:center;padding:40px 0}
+.drawer .foot{padding:18px 22px 22px;border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;font-size:15px;margin:4px 0}
+.row.tot{font-size:18px;font-weight:700;margin-top:8px}
+.drawer .foot .atc{margin-top:16px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--char);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:120;transition:transform .3s;max-width:90%}
+.toast.on{transform:translateX(-50%) translateY(0)}
+
+.mnav{display:none}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .hdr nav{display:none}.burger{display:block}
+  .mnav.on{display:block;position:fixed;top:76px;left:16px;right:16px;background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.15);z-index:60;padding:10px}
+  .mnav a{display:block;padding:12px 14px;text-decoration:none;font-weight:600;border-radius:10px}
+  .mnav a:hover{background:var(--stone)}
+  .hero .wrap,.pdp,.specs,.desc .wrap{grid-template-columns:1fr}
+  .hero{padding-top:100px}
+  .trust .wrap{grid-template-columns:1fr 1fr}
+  .trust div.i:nth-child(3){border-left:0}
+  .feat{grid-template-columns:1fr 1fr}
+  .f.wide{grid-column:span 2;flex-direction:column}
+  .f.wide .im{flex:none;aspect-ratio:1/.8}
+  .f.ico.wide .im{aspect-ratio:auto}
+  .f.wide .tx{padding:18px 22px 22px}
+  .f.wide b{font-size:19px}
+  .spec-row{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}
+  .gal{position:static}
+  .thumbs{display:flex;overflow-x:auto;scrollbar-width:none}
+  .thumbs::-webkit-scrollbar{display:none}
+  .thumbs button{flex:0 0 19%}
+  .satc{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:14px;align-items:center;transform:translateY(110%);transition:transform .25s}
+  .satc.on{transform:none}
+  .satc .atc{margin:0;height:48px;flex:1;font-size:16px}
+  .satc b{font-size:17px;display:block}
+  .satc small{display:block;color:#6a737b;font-size:12.5px}
+  .mini{grid-template-columns:1fr 1fr}
+  footer .wrap{grid-template-columns:1fr}
+  section.s{padding:60px 0}
+}
+@media (max-width:520px){.feat{grid-template-columns:1fr}.f.wide,.f.full{grid-column:auto}}
+.modal{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,21,27,.45)}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:22px;max-width:440px;width:100%;padding:30px 28px 26px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.modal h2{font-size:30px;letter-spacing:-.02em;margin:0 0 8px}
+.modal p{color:#4a525a;margin:0 0 18px;font-size:16px;line-height:1.5}
+.modal .x{position:absolute;right:14px;top:12px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--char)}
+.lead-row{display:flex;gap:8px}
+.lead-row input{flex:1;min-width:0;height:48px;border:1px solid #cfcfcf;border-radius:12px;padding:0 14px;font:inherit;font-size:16px}
+.lead-row .btn{white-space:nowrap}
+.fine{font-size:12.5px;color:#6a737b;margin-top:10px}
+.fine a{color:inherit}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lead-err{color:#b3261e;font-size:13px;margin-top:8px}
+@media (max-width:520px){.lead-row{flex-direction:column}.lead-row input{flex:none;width:100%}.lead-row .btn{height:48px}}
+</style>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-ret" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L19 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M6 4h12l-1.5 16h-9z M7 9h10" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<div class="ann">Fast, free shipping · Free 60-day returns</div>
+
+<header class="site">
+  <div class="hdr">
+    <a class="logo" href="#/" aria-label="Tidy Spot home"><img src="img/logo.png" alt="Tidy Spot"></a>
+    <nav><a href="#/shop">Shop</a><a href="#/features">Features</a><a href="#/faq">FAQ</a></nav>
+    <div style="display:flex;gap:6px;align-items:center">
+      <button class="cartbtn" data-open-cart><svg width="16" height="16"><use href="#i-bag"/></svg>Cart <span class="n" id="cartCount">0</span></button>
+      <button class="burger" aria-label="Menu" id="burger"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="#202830" stroke-width="2"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mnav" id="mnav"><a href="#/shop">Shop</a><a href="#/features">Features</a><a href="#/faq">FAQ</a><a href="#/shipping">Shipping</a><a href="#/returns">Returns</a></div>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div><img src="img/logo.png" alt="Tidy Spot"><div>A spot for your trash, so your car stays tidy.</div><div style="margin-top:6px">Designed and printed in Oakland, California.</div></div>
+    <div><h4>Shop</h4><a href="#/product/model-y-3">Model Y &amp; Model 3</a><a href="#/shop">All cars</a><a href="#/features">Features</a><a href="#/faq">FAQ</a></div>
+    <div><h4>Help</h4><a href="#/shipping">Shipping</a><a href="#/returns">Returns</a><a href="#/faq">Will it fit my Tesla?</a><a href="#/privacy">Privacy</a></div>
+    <div class="legal">© 2026 Tidy Spot. Tesla, Model Y, Model 3, Model S, Model X and Cybertruck are trademarks of Tesla, Inc. Rivian, R1T, R1S and R2 are trademarks of Rivian. Tidy Spot is not affiliated with Tesla or Rivian.</div>
+  </div>
+</footer>
+
+<div class="scrim" data-close-cart></div>
+<aside class="drawer" aria-label="Cart">
+  <div class="top"><b>Your cart</b><button class="x" data-close-cart aria-label="Close">×</button></div>
+  <div class="body" id="cartBody"></div>
+  <div class="foot" id="cartFoot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+<div class="modal" id="early" role="dialog" aria-modal="true" aria-labelledby="earlyT">
+  <div class="box">
+    <button class="x" data-close-early aria-label="Close">×</button>
+    <div id="earlyBody"></div>
+  </div>
+</div>
+
+<script src="analytics.js"></script>
+<script>
+/* ---------- data ---------- */
+const PRICE = 59;
+const CARS = {
+  Tesla: {
+    "Model Y":   {years:[2020,2021,2022,2023,2024,2025,2026]},
+    "Model 3":   {years:[2017,2018,2019,2020,2021,2022,2023,2024,2025,2026]},
+    "Model S":   {years:[2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026]},
+    "Model X":   {years:[2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026]},
+    "Cybertruck":{years:[2024,2025,2026]}
+  },
+  Rivian: {
+    "R1T":{years:[2022,2023,2024,2025,2026]},
+    "R1S":{years:[2022,2023,2024,2025,2026]},
+    "R2": {years:[2026]}
+  }
+};
+function fitFor(make, model, year){
+  year = +year;
+  if (make==="Tesla" && model==="Model Y" && year>=2022 && year<=2024) return {fits:true};
+  if (make==="Tesla" && model==="Model Y" && year===2021) return {fits:true, note:"Fits most 2021 cars. Some early 2021 Model Y cars have an older console. If yours doesn't slide open, it won't fit."};
+  if (make==="Tesla" && model==="Model 3" && year>=2021 && year<=2023) return {fits:true};
+  return {fits:false};
+}
+const PRODUCTS = [
+  {slug:"model-y-3", label:"Tesla Model Y (2021–2024) &amp; Model 3 (2021–2023)", card:"Model Y (2021–2024) &amp; Model 3 (2021–2023)", soon:false,
+   fits:[["Tesla Model Y","2021–2024"],["Tesla Model 3","2021–2023"]]},
+  {slug:"model-y-2025", label:"Tesla Model Y Juniper (2025 and newer)", card:"Model Y Juniper (2025 and newer)", soon:true, fits:[["Tesla Model Y Juniper","2025 and newer"]]},
+  {slug:"model-3-2024", label:"Tesla Model 3 Highland (2024 and newer)", card:"Model 3 Highland (2024 and newer)", soon:true, fits:[["Tesla Model 3 Highland","2024 and newer"]]},
+  {slug:"model-3-2017", label:"Tesla Model 3 (2017–2020) &amp; Model Y (2020)", card:"Model 3 (2017–2020) &amp; Model Y (2020)", soon:true, fits:[["Tesla Model 3","2017–2020"],["Tesla Model Y","2020"]]},
+  {slug:"model-s-2021", label:"Tesla Model S (2021 and newer)", card:"Model S (2021 and newer)", soon:true, fits:[["Tesla Model S","2021 and newer"]]},
+  {slug:"model-s-2012", label:"Tesla Model S (2012–2020)", card:"Model S (2012–2020)", soon:true, fits:[["Tesla Model S","2012–2020"]]},
+  {slug:"model-x-2022", label:"Tesla Model X (2022 and newer)", card:"Model X (2022 and newer)", soon:true, fits:[["Tesla Model X","2022 and newer"]]},
+  {slug:"model-x-2016", label:"Tesla Model X (2016–2021)", card:"Model X (2016–2021)", soon:true, fits:[["Tesla Model X","2016–2021"]]},
+  {slug:"cybertruck", label:"Tesla Cybertruck", card:"Cybertruck", soon:true, fits:[["Tesla Cybertruck","All years"]]},
+  {slug:"rivian", label:"Rivian R1T, R1S &amp; R2", card:"Rivian R1T, R1S &amp; R2", soon:true, fits:[["Rivian R1T","All years"],["Rivian R1S","All years"],["Rivian R2","All years"]]}
+];
+const productBySlug = slug => PRODUCTS.find(x=>x.slug===slug) || PRODUCTS[0];
+function productFor(c){
+  const y=+c.year;
+  if(c.make==="Rivian") return "rivian";
+  if(c.model==="Model Y") return y>=2025?"model-y-2025": y<=2020?"model-3-2017":"model-y-3";
+  if(c.model==="Model 3") return y>=2024?"model-3-2024": y<=2020?"model-3-2017":"model-y-3";
+  if(c.model==="Model S") return y>=2021?"model-s-2021":"model-s-2012";
+  if(c.model==="Model X") return y>=2022?"model-x-2022":"model-x-2016";
+  if(c.model==="Cybertruck") return "cybertruck";
+  return "model-y-3";
+}
+const plain = h => h.replace(/&amp;/g,"&");
+const carName = c => (c.make==="Tesla" ? "" : c.make+" ") + c.year + " " + c.model;
+const carNameYearFirst = c => c.year + " " + (c.make==="Tesla" ? "" : c.make+" ") + c.model;
+
+const GALLERY = [
+  {img:"p01.jpg?v=dec4b", h:"", s:""},
+  {model:true, img:"p01.jpg?v=dec4b", h:"", s:""},
+  {img:"p03.jpg?v=dec4b", h:"A spot for your trash.", s:"Wrappers, tissues and receipts go <strong>right in</strong>."},
+  {img:"p04.jpg?v=dec4b", h:"Easy to empty.", s:"<strong>Lift it out</strong>, empty it, put it back."},
+  {img:"p02.jpg?v=dec4b", h:"A tray for what you reach for most.", s:"AirPods, sunglasses, key card, <strong>in reach but out of sight</strong>."},
+  {fit:true, h:"Check your Tesla.", s:"Made for the <strong>Model Y 2021–2024</strong> and <strong>Model 3 2021–2023</strong> console."},
+  {img:"p07.jpg?v=dec4b", h:"", s:""},
+  {img:"p08.jpg?v=dec4b", h:"", s:""}
+];
+
+/* ---------- state ---------- */
+const state = {
+  car: JSON.parse(sessionStorage.getItem("ts_car")||"null") || {make:"Tesla", model:"", year:""},
+  cart: JSON.parse(sessionStorage.getItem("ts_cart")||"null") || [],
+  gi: 0
+};
+const save = () => { sessionStorage.setItem("ts_car", JSON.stringify(state.car)); sessionStorage.setItem("ts_cart", JSON.stringify(state.cart)); };
+
+/* ---------- helpers ---------- */
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const icon = (id,size=18)=>`<svg width="${size}" height="${size}"><use href="#i-${id}"/></svg>`;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2600);}
+
+function selectorHTML(id, withButton){
+  return `<div class="sel" data-selector="${id}">
+    <select data-k="make" aria-label="Make"></select>
+    <select data-k="model" aria-label="Model"></select>
+    <select data-k="year" aria-label="Year"></select>
+    ${withButton?'<button class="btn" data-find>Find yours</button>':''}
+  </div>`;
+}
+function fillSelector(root, onChange){
+  const [mk, md, yr] = ["make","model","year"].map(k=>$(`[data-k=${k}]`,root));
+  const c = state.car;
+  mk.innerHTML = Object.keys(CARS).map(m=>`<option ${m===c.make?"selected":""}>${m}</option>`).join("");
+  const models = Object.keys(CARS[mk.value]);
+  md.innerHTML = `<option value="">Model</option>` + models.map(m=>`<option ${m===c.model?"selected":""}>${m}</option>`).join("");
+  const years = md.value ? CARS[mk.value][md.value].years.slice().reverse() : [];
+  const tag = y => (mk.value==="Tesla" && md.value==="Model Y" && y>=2025) ? " (Juniper)" : (mk.value==="Tesla" && md.value==="Model 3" && y>=2024) ? " (Highland)" : "";
+  yr.innerHTML = `<option value="">Year</option>` + years.map(y=>`<option value="${y}" ${String(y)===String(c.year)?"selected":""}>${y}${tag(y)}</option>`).join("");
+  yr.disabled = !md.value;
+  [mk,md,yr].forEach(s=>s.onchange=()=>{
+    if(s===mk){state.car={make:mk.value,model:"",year:""};}
+    else if(s===md){state.car.model=md.value;state.car.year="";}
+    else state.car.year=yr.value;
+    save(); fillSelector(root,onChange);
+    if(s===yr && yr.value) TS.track("car_selected", {make:state.car.make, model:state.car.model, year:state.car.year, selector:root.dataset.selector, product:productFor(state.car)});
+    onChange&&onChange();
+  });
+}
+const carComplete = ()=> state.car.make && state.car.model && state.car.year;
+
+/* ---------- views ---------- */
+const trustHTML = `<div class="trust"><div class="wrap">
+  <div class="i">${icon("truck",22)}Fast, free shipping</div>
+  <div class="i">${icon("ret",22)}Free 60-day returns</div>
+  <div class="i">${icon("check",22)}No tape, no tools</div>
+  <div class="i">${icon("up",22)}Lifts out to empty</div>
+</div></div>`;
+
+const FAQ = [
+  ["Will it fit my Tesla?", "Pick your make, model and year, and we'll show you the Tidy Spot made for your car. Today it fits the Tesla Model Y (2021–2024) and Model 3 (2021–2023). Versions for other cars are coming soon."],
+  ["Is the trash can big enough?", "The trash can is about 3 × 4 in across and 4 in deep, and holds about 750&nbsp;mL. It's made for small everyday trash like wrappers, tissues and receipts."],
+  ["Can I still close the console cover and use the storage below?", "Yes. The cover closes over it, and the storage below stays easy to reach."],
+  ["How do I empty it?", "Lift the trash can out, empty it and set it back."],
+  ["How do I clean it?", "Rinse it out with water and let it dry. It's not dishwasher safe."],
+  ["Will it smell?", "It's made for dry stuff like wrappers, tissues and receipts. It's covered, and it lifts out to empty or rinse."],
+  ["Where is it made?", "Tidy Spot is designed and printed in Oakland, California."],
+  ["Is shipping free?", "Yes, fast and free to the continental U.S. Alaska and Hawaii pay a shipping &amp; handling charge, shown at checkout."],
+  ["What if I don't like it?", "Send it back within 60 days for your money back. Returns are free, no questions asked."]
+];
+const faqHTML = (items=FAQ)=> items.map(([q,a])=>`<details><summary>${q}</summary><div class="a">${a}</div></details>`).join("");
+
+function viewHome(){
+  return `
+  <section class="hero"><div class="wrap">
+    <div>
+      <h1>A spot for your trash, so your car stays tidy.</h1>
+      <p class="sub">A trash can for your Tesla, with a tray that keeps your AirPods, sunglasses and key card in reach but out of sight.</p>
+      <div class="card"><div class="t">Check your car</div>${selectorHTML("hero",true)}<div class="result" id="heroResult"></div></div>
+    </div>
+    <img class="mul" src="img/p01.jpg?v=dec4b" alt="Tidy Spot trash can with organizer tray">
+  </div></section>
+  ${trustHTML}
+  <section class="s center"><div class="wrap">
+    <h2>Your door pocket isn't a trash can.</h2>
+    <p class="lead">You finish a piece of gum. You open a snack. You get a receipt at the charger. There's nowhere to put any of it, so the wrapper goes in the side of the door, the tissue ends up on the seat, and the receipt sits in your cupholder until you get home.</p>
+    <p class="lead" style="margin-top:12px;color:var(--char);font-weight:500">It's always the day someone else gets in your car.</p>
+  </div></section>
+  <section class="s center" id="features" style="padding-top:0"><div class="wrap">
+    <h2>Made for the small stuff.</h2>
+    <p class="lead">Two things in one: a trash can up front, and a tray for what you reach for most.</p>
+    <div class="feat">
+      <div class="f wide"><div class="im"><img class="mul" src="img/p03.jpg?v=dec4b" alt=""></div><div class="tx"><b>A spot for your trash.</b><span>Wrappers, tissues and receipts go right in, up front in the console, within easy reach from the driver's seat.</span></div></div>
+      <div class="f"><div class="im"><img class="mul" src="img/p04.jpg?v=dec4b" alt=""></div><div class="tx"><b>Lifts out to empty.</b><span>Take it out, empty it, rinse it if you need to, put it back.</span></div></div>
+      <div class="f"><div class="im"><img class="mul" src="img/p02.jpg?v=dec4b" alt=""></div><div class="tx"><b>A tray for what you reach for most.</b><span>AirPods, sunglasses, key card, charging cables. In reach but out of sight.</span></div></div>
+      <div class="f"><div class="im im3d"><model-viewer src="models/tidy-spot.glb?v=1" alt="Tidy Spot 3D model. Drag to spin." loading="lazy" camera-controls disable-zoom disable-pan auto-rotate rotation-per-second="22deg" interaction-prompt="none" camera-orbit="235deg 55deg 0.6m" min-camera-orbit="auto 0deg 0.6m" max-camera-orbit="auto 92deg 0.6m" shadow-intensity="1" shadow-softness="0.9" environment-image="neutral" exposure="1.05" touch-action="pan-y"><div slot="progress-bar"></div></model-viewer><div class="hint3d">3D · Drag to spin</div></div><div class="tx"><b>Covered.</b><span>Keeps what's inside out of sight.</span></div></div>
+      <div class="f"><div class="im"><img class="mul" src="img/p08.jpg?v=dec4b" alt=""></div><div class="tx"><b>Fits the console.</b><span>No tape, no tools. The console cover closes.</span></div></div>
+      <div class="f wide full"><div class="im"><img class="mul" src="img/p05.jpg?v=dec4b" alt=""></div><div class="tx"><b>A soft mat in the tray.</b><span>The TPU mat keeps your AirPods, key card and keys quiet and in place. No rattling, no sliding around on turns.</span></div></div>
+    </div>
+  </div></section>
+  <section class="s center" style="padding-top:0"><div class="wrap">
+    <h2>Sized for the console.</h2>
+    <div class="specs"><div class="im"><img class="mul" src="img/p07.jpg?v=dec4b" alt="Top view with dimensions"></div><div class="im"><img class="mul" src="img/p08.jpg?v=dec4b" alt="Side view with depths"></div></div>
+    <div class="spec-row">
+      <div><b>6.4 × 7.8 in</b><span>Fits the console</span></div>
+      <div><b>About 750&nbsp;mL</b><span>Trash can, 3 × 4 in, 4 in deep</span></div>
+      <div><b>1.75 in</b><span>Tray depth</span></div>
+      <div><b>Soft TPU mat</b><span>Quiet and non-slip</span></div>
+    </div>
+  </div></section>
+  <section class="s center" style="padding-top:0"><div class="wrap">
+    <h2>Lift out. Empty. Done.</h2>
+    <div class="steps">
+      <div class="step"><img class="mul" src="img/p05.jpg?v=dec4b" alt=""><b>Drop it in.</b><span>It sits in the front console. No tape, no tools.</span></div>
+      <div class="step"><img class="mul" src="img/p03.jpg?v=dec4b" alt=""><b>Push trash in as you go.</b><span>Wrappers, tissues, receipts.</span></div>
+      <div class="step"><img class="mul" src="img/p04.jpg?v=dec4b" alt=""><b>Lift it out when you park.</b><span>Empty it, rinse it if you need to, put it back.</span></div>
+    </div>
+  </div></section>
+  <section class="s center" style="padding-top:0"><div class="wrap">
+    <h2>Made for Model Y and Model 3. Pick yours to check.</h2>
+    <div class="card" style="margin:28px auto 0;text-align:left">${selectorHTML("mid",true)}<div class="result" id="midResult"></div></div>
+  </div></section>
+  <section class="s center" style="padding-top:0"><div class="wrap">
+    <h2>Questions.</h2>
+    <div class="faq">${faqHTML(FAQ.slice(0,6).concat([FAQ[7],FAQ[8]]))}</div>
+    <p style="margin-top:18px"><a href="#/faq">All questions →</a></p>
+  </div></section>
+  <section class="final"><div class="wrap">
+    <h2>A spot for your trash, so your car stays tidy.</h2>
+    <a href="#/shop"><button class="btn blue pill" style="height:52px;padding:0 34px">Find yours</button></a>
+    <p style="margin-top:22px;font-size:14px;color:#aeb6bd">Designed and printed in Oakland, California.</p>
+  </div></section>`;
+}
+
+function accHTML(pr){
+  const compat = `<details><summary>Compatibility</summary><div class="a"><dl class="kv">${pr.fits.map(([m,y])=>`<div><dt>${m}</dt><dd>${y}</dd></div>`).join("")}</dl>${pr.slug==="model-y-3"?`<p class="kv-note">Some early 2021 Model Y cars have an older console. If yours doesn't slide open, it won't fit.</p>`:""}</div></details>`;
+  if(pr.soon) return compat;
+  return compat + `
+  <details><summary>Size</summary><div class="a"><dl class="kv">
+    <div><dt>Footprint</dt><dd>6.4 × 7.8 in (163 × 198 mm)</dd></div>
+    <div><dt>Height</dt><dd>4.4 in with the lid closed (111 mm)</dd></div>
+    <div><dt>Tray depth</dt><dd>1.75 in (44.5 mm)</dd></div>
+    <div><dt>Trash can</dt><dd>3.2 × 3.9 in opening, 4.1 in deep inside</dd></div>
+    <div><dt>Capacity</dt><dd>About 750&nbsp;mL</dd></div>
+  </dl></div></details>
+  <details><summary>Materials &amp; origin</summary><div class="a"><dl class="kv">
+    <div><dt>Tray &amp; trash can</dt><dd>Tough PETG plastic</dd></div>
+    <div><dt>Tray mat</dt><dd>Soft TPU. Quiet and non-slip.</dd></div>
+    <div><dt>Color</dt><dd>Black</dd></div>
+    <div><dt>Made</dt><dd>Designed and printed in Oakland, California</dd></div>
+  </dl></div></details>
+  <details><summary>What's in the box</summary><div class="a"><ul class="lines">
+    <li>Tray</li><li>Trash can with spring lid</li><li>TPU tray mat</li>
+  </ul></div></details>
+  <details><summary>Care</summary><div class="a"><ol class="lines num">
+    <li>Lift the trash can out.</li><li>Rinse it with water. Not dishwasher safe.</li><li>Let it dry and drop it back in.</li>
+  </ol></div></details>
+  <details><summary>Shipping &amp; returns</summary><div class="a"><dl class="kv">
+    <div><dt>Shipping</dt><dd>Fast and free to the continental U.S.</dd></div>
+    <div><dt>Ships</dt><dd>Usually within 2 business days</dd></div>
+    <div><dt>Alaska &amp; Hawaii</dt><dd>Shipping &amp; handling at checkout</dd></div>
+    <div><dt>Returns</dt><dd>Free within 60 days. No questions asked.</dd></div>
+  </dl></div></details>`;
+}
+
+function viewProduct(slug){
+  const pr = productBySlug(slug);
+  const top = `<div class="wrap">
+    <div class="crumbs"><a href="#/">Home</a> / <a href="#/shop">Shop</a> / ${pr.card}</div>
+    <div class="pdp">
+      <div class="gal">
+        <div class="main" id="galMain"></div>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+      <div class="bb">
+        <div class="pre"><span class="dot"></span><span>For ${pr.label.replace(/\(([^)]*)\)/g,'<span style="white-space:nowrap">($1)</span>')}</span></div>
+        <h1>Tidy Spot Trash Can with Organizer Tray</h1>`;
+  if(pr.soon){
+    return top + `
+        <p class="soon-p">We're making a Tidy Spot for the ${pr.label}. Leave your email and we'll let you know when it's ready.</p>
+        <form class="notify" id="nf" style="margin-top:0" novalidate><b>Get notified</b><p>One email when it's ready. That's it.</p><div class="lead-row"><input type="email" name="email" required placeholder="Email" autocomplete="email" aria-label="Email"><button class="btn">Notify me</button></div><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="lead-err" hidden></div><div class="fine">We'll only email you about Tidy Spot. <a href="#/privacy">Privacy</a></div></form>
+        <div class="lbl" style="margin-top:26px">Check your car</div>
+        ${selectorHTML("pdp",false)}
+        <div class="pdp-acc">${accHTML(pr)}</div>
+      </div>
+    </div>
+  </div>`;
+  }
+  return top + `
+        <div class="price">$59</div>
+        <div class="ship">Fast, free shipping · Free 60-day returns</div>
+        <ul class="hl">
+          <li><b>High-capacity trash can</b> with a covered lid that keeps trash out of sight.</li>
+          <li><b>Quiet, anti-slip TPU mat</b> so your things don't slide or rattle.</li>
+          <li><b>Room for AirPods, sunglasses, key cards</b> and anything else you want in easy reach.</li>
+          <li><b>Easy to install and clean.</b> No tools required. The trash can lifts out to empty.</li>
+          <li><b>Lower storage stays accessible.</b> The console cover still closes over it to keep everything concealed.</li>
+        </ul>
+        <div class="lbl">Your car</div>
+        <div class="fitpick" id="fitpick">
+          <button data-fm="Model Y">Model Y<small>2021–2024</small></button>
+          <button data-fm="Model 3">Model 3<small>2021–2023</small></button>
+        </div>
+        <div id="buyArea"></div>
+        <p class="other">Different car? <a href="#/shop">See all cars</a></p>
+        <div class="pdp-acc">${accHTML(pr)}</div>
+      </div>
+    </div>
+  </div>
+  <section class="desc"><div class="wrap">
+    <div><h2>A spot for your trash. A tray for your stuff.</h2>
+      <p>Tidy Spot is a trash can for your Tesla, with a built-in organizer tray. It sits in the front center console.</p>
+      <p>Gum wrappers, tissues, parking receipts and the kids' snack wrappers go right in, instead of the door pocket or the cupholder. When you park, lift the trash can out, empty it and put it back.</p>
+      <p>The tray holds the things you reach for most: AirPods, sunglasses, your key card, a charging cable. In reach, and out of sight under the console cover.</p></div>
+    <img class="mul" src="img/p02.jpg?v=dec4b" alt="">
+  </div></section>
+  <section class="s center"><div class="wrap"><h2>Questions.</h2><div class="faq">${faqHTML()}</div></div></section>`;
+}
+
+function viewShop(){
+  const card = (href, img, label, sub) => `<a class="pc" href="#/product/${href}">
+      <div class="im"><img src="img/profiles/${img}.jpg?v=stock2" alt="${plain(label)}"></div>
+      <b>${label}</b><span>${sub}</span></a>`;
+  const buy = [
+    card("model-y-3/model-y", "model-y-3", "Model Y (2021–2024)", "$59"),
+    card("model-y-3/model-3", "model-3-2021", "Model 3 (2021–2023)", "$59")
+  ].join("");
+  const soon = PRODUCTS.filter(pr=>pr.soon).map(pr=>card(pr.slug, pr.slug, pr.card, "Coming soon")).join("");
+  return `<div class="wrap" style="padding-bottom:80px">
+    <div class="crumbs"><a href="#/">Home</a> / Shop</div>
+    <h2>Find the Tidy Spot for your car.</h2>
+    <div class="grid">${buy}</div>
+    <h3 class="shop-sub">Coming soon</h3>
+    <p class="shop-subp">Pick your car and we'll email you when it's ready.</p>
+    <div class="grid">${soon}</div>
+  </div>`;
+}
+
+function viewFAQ(){ return `<div class="page"><h1>Questions.</h1><div class="faq" style="margin-top:0">${faqHTML()}</div></div>`; }
+function viewShipping(){ return `<div class="page"><h1>Shipping.</h1><h2>Fast, free shipping.</h2><p>Free shipping on every order to the continental U.S. Orders usually ship within 2 business days, and most arrive within a few days after that, depending on where you are.</p><p>Shipping to Alaska and Hawaii is available, with a shipping &amp; handling charge shown at checkout.</p></div>`; }
+function viewPrivacy(){
+  const contact = TS.config.contactEmail ? `<a href="mailto:${TS.config.contactEmail}">${TS.config.contactEmail}</a>` : "the email address we write to you from";
+  return `<div class="page"><h1>Privacy.</h1>
+  <p>This page explains what we collect on this site and why. Last updated December 2026.</p>
+  <h2>What we collect</h2>
+  <p><b>When you browse:</b> the pages you visit, what you click, how long you stay, how far you scroll, your device and browser type, your rough location (city or region, from your IP address), and the ad or link that brought you here. We also record replays of visits to see where the site is confusing. Anything you type into a form is hidden in those replays.</p>
+  <p><b>When you give us your email:</b> your email address, the car you picked, and what was in your cart.</p>
+  <h2>Why</h2>
+  <p>To learn which cars people want a Tidy Spot for and how to make this site better, and to email you about Tidy Spot when it's ready. We don't sell your information.</p>
+  <h2>Who helps us</h2>
+  <p>PostHog (site analytics), Meta (to measure our Facebook and Instagram ads) and Google (to store the email list). They process data for us under their own privacy terms.</p>
+  <h2>Cookies</h2>
+  <p>We use cookies and similar storage to remember your cart and the car you picked, and for the analytics and ad measurement above. You can block cookies in your browser settings, and the site will still work.</p>
+  <h2>Your choices</h2>
+  <p>Every email we send has a way to unsubscribe. To see or delete what we have about you, write to ${contact}. California residents have the right to know, delete and correct their personal information, and we don't sell or share it for cross-context behavioral advertising beyond measuring our own ads.</p>
+</div>`;
+}
+function viewReturns(){ return `<div class="page"><h1>Returns.</h1><h2>Free returns, no questions asked.</h2><p>If it's not right for you, send it back within 60 days and get your money back. We'll cover the return shipping.</p></div>`; }
+
+/* ---------- interactions ---------- */
+function bindSelectors(){
+  $$("[data-selector]").forEach(root=>{
+    const id = root.dataset.selector;
+    const res = id==="hero" ? $("#heroResult") : id==="mid" ? $("#midResult") : null;
+    fillSelector(root, ()=>{
+      if(res) res.innerHTML="";
+      if(id==="pdp"){
+        if(carComplete()){
+          const target = productFor(state.car);
+          if(target!==state.slug){ TS.track("find_clicked", {complete:true, selector:"pdp", make:state.car.make, model:state.car.model, year:state.car.year, product:target}); toast("Showing the Tidy Spot for your "+carNameYearFirst(state.car)+"."); location.hash="#/product/"+target; return; }
+        }
+        renderBuy();
+      }
+    });
+    const btn = $("[data-find]", root);
+    if(btn) btn.onclick = ()=>{
+      if(!carComplete()){ res.innerHTML = "Pick your model and year."; TS.track("find_clicked", {complete:false, selector:id}); return; }
+      TS.track("find_clicked", {complete:true, selector:id, make:state.car.make, model:state.car.model, year:state.car.year, product:productFor(state.car)});
+      location.hash = "#/product/"+productFor(state.car);
+    };
+  });
+}
+
+function renderBuy(){
+  const area = $("#buyArea"); if(!area) return;
+  const fm = state.fitModel || "Model Y";
+  $$("#fitpick [data-fm]").forEach(b=>{ b.setAttribute("aria-pressed", String(b.dataset.fm===fm)); b.onclick=()=>{ state.fitModel=b.dataset.fm; TS.track("fit_selected", {fit:b.dataset.fm}); renderBuy(); }; });
+  area.innerHTML = `<button class="atc" id="atc">Add to cart · $59</button>`
+    + (fm==="Model Y"
+      ? `<div class="fit ok">Fits Model Y 2021–2024.</div><div class="fitnote">Some early 2021 Model Y cars have an older console. If yours doesn't slide open, it won't fit.</div>`
+      : `<div class="fit ok">Fits Model 3 2021–2023.</div>`);
+  $("#atc").onclick = ()=>addToCart("buy_box");
+  stickyATC();
+}
+
+let _satcObs;
+function stickyATC(){
+  let bar = $("#satc");
+  if(!bar){ bar = document.createElement("div"); bar.id="satc"; bar.className="satc"; document.body.appendChild(bar); }
+  if(_satcObs) _satcObs.disconnect();
+  const atc = $("#atc");
+  if(!atc){ bar.classList.remove("on"); return; }
+  bar.innerHTML = `<div><b>$59</b><small>${state.fitModel||"Model Y"}</small></div><button class="atc">Add to cart</button>`;
+  $(".atc",bar).onclick = ()=>addToCart("sticky_bar");
+  _satcObs = new IntersectionObserver(([e])=>bar.classList.toggle("on", !e.isIntersecting && e.boundingClientRect.top < 0));
+  _satcObs.observe(atc);
+}
+
+function bindSoonForm(){
+  const f=$("#nf"); if(!f) return;
+  const pr = productBySlug(state.slug);
+  bindLeadForm(f, ()=>({source:"coming_soon", product:pr.slug, product_label:plain(pr.label),
+      make: state.car.make || (pr.slug==="rivian" ? "Rivian" : "Tesla"), model: state.car.model || "", year: state.car.year || "", fit:"", ...cartSummary()}),
+    ()=>{ f.innerHTML = `<b>Thanks. We'll email you when it's ready.</b><p style="margin:4px 0 0">One email, when the Tidy Spot for your car is ready.</p>`; });
+}
+function renderGallery(){
+  const main = $("#galMain"), th = $("#thumbs"); if(!main) return;
+  const pr = productBySlug(state.slug);
+  if(pr.soon){
+    main.innerHTML = `<img class="dim" src="img/profiles/${pr.slug}.jpg?v=stock2" alt="${plain(pr.card)}"><div class="soon-ov"><span>Coming soon</span></div>`;
+    th.innerHTML = "";
+    return;
+  }
+  const g = GALLERY[state.gi];
+  main.innerHTML = (g.model
+      ? `<model-viewer src="models/tidy-spot.glb?v=1" alt="Tidy Spot 3D model. Drag to spin." camera-controls auto-rotate rotation-per-second="18deg" auto-rotate-delay="2500" interaction-prompt="none" camera-orbit="235deg 52deg 0.64m" min-camera-orbit="auto 0deg 0.3m" max-camera-orbit="auto 92deg 0.9m" shadow-intensity="1" shadow-softness="0.9" environment-image="neutral" exposure="1.05" touch-action="pan-y" ar ar-modes="webxr scene-viewer quick-look"><div slot="progress-bar"></div><button slot="ar-button" class="ar3d">View in your space</button></model-viewer><div class="hint3d">Drag to spin · Pinch to zoom</div>`
+      : g.fit
+      ? `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:40px"><img class="mul" src="img/p05.jpg?v=dec4b" style="width:70%;height:auto"></div>`
+      : `<img class="mul" src="img/${g.img}" alt="">`)
+    + (g.h?`<div class="cap"><b>${g.h}</b><span>${g.s}</span></div>`:"")
+    + `<button class="arrow prev" aria-label="Previous">‹</button><button class="arrow next" aria-label="Next">›</button>`;
+  th.innerHTML = GALLERY.map((x,i)=>`<button aria-current="${i===state.gi}" data-i="${i}" ${x.model?'aria-label="3D view"':''}>${x.model?'<span class="b3d"><span>3D</span></span>':''}<img ${x.fit?'class="mul" src="img/p05.jpg?v=dec4b" style="object-fit:contain;padding:6px"':`src="img/${x.img}"`} alt=""></button>`).join("");
+  const slideName = i => GALLERY[i].model ? "3d" : GALLERY[i].fit ? "fit" : GALLERY[i].img.split("?")[0];
+  const go = (i, how)=>{ state.gi=i; TS.track("gallery_viewed", {slide:slideName(i), index:i, how}); renderGallery(); };
+  $$("button[data-i]",th).forEach(b=>b.onclick=()=>go(+b.dataset.i, "thumb"));
+  $(".prev",main).onclick=()=>go((state.gi+GALLERY.length-1)%GALLERY.length, "arrow");
+  $(".next",main).onclick=()=>go((state.gi+1)%GALLERY.length, "arrow");
+  bind3D();
+}
+
+/* ---------- cart ---------- */
+function addToCart(source){
+  const fm = state.fitModel || "Model Y", key = fm;
+  TS.track("add_to_cart", {fit:fm, source:source||"", value:PRICE, currency:"USD", cart_items_before:state.cart.reduce((a,l)=>a+l.qty,0)});
+  TS.meta("track", "AddToCart", {content_ids:["tidy-spot-"+fm.toLowerCase().replace(" ","-")], content_name:"Tidy Spot for "+fm, content_type:"product", value:PRICE, currency:"USD"});
+  const label = fm==="Model 3" ? "Tesla Model 3 (2021–2023)" : "Tesla Model Y (2021–2024)";
+  const line = state.cart.find(l=>l.key===key);
+  if(line) line.qty++; else state.cart.push({key, label, qty:1});
+  save(); renderCart(); document.body.classList.add("cart-open");
+}
+function renderCart(){
+  const n = state.cart.reduce((a,l)=>a+l.qty,0);
+  $("#cartCount").textContent = n;
+  const body = $("#cartBody"), foot = $("#cartFoot");
+  if(!n){
+    body.innerHTML = `<div class="empty">Your cart is empty.<br><br><a href="#/shop" data-close-cart><button class="btn pill">Find yours</button></a></div>`;
+    foot.innerHTML = ""; bindClose(); return;
+  }
+  body.innerHTML = `<div class="free">You get <b>fast, free shipping</b> and <b>free 60-day returns</b>.</div>` +
+    state.cart.map((l,i)=>`<div class="line"><div class="th"><img class="mul" src="img/p01.jpg?v=dec4b" alt=""></div>
+      <div><b>Tidy Spot Trash Can with Organizer Tray</b><small>For ${l.label || ("your " + carNameYearFirst(l.car))}</small>
+      <div style="display:flex;align-items:center;justify-content:space-between"><div><span class="qty"><button data-q="-1" data-i="${i}" aria-label="Less">−</button><span>${l.qty}</span><button data-q="1" data-i="${i}" aria-label="More">+</button></span><button class="rm" data-rm="${i}">Remove</button></div><b>$${PRICE*l.qty}</b></div></div></div>`).join("");
+  const sub = n*PRICE;
+  foot.innerHTML = `<div class="row"><span>Subtotal</span><span>$${sub}.00</span></div>
+    <div class="row"><span>Shipping</span><span>Free</span></div>
+    <div class="row tot"><span>Total</span><span>$${sub}.00</span></div>
+    <div style="font-size:12.5px;color:#6a737b;margin-top:4px">Tax calculated at checkout. Alaska and Hawaii: shipping &amp; handling at checkout.</div>
+    <button class="atc" id="checkout">Check out</button>`;
+  $$("[data-q]",body).forEach(b=>b.onclick=()=>{const l=state.cart[+b.dataset.i];l.qty+=+b.dataset.q;TS.track("cart_changed",{fit:l.key,qty:l.qty,change:+b.dataset.q});if(l.qty<1)state.cart.splice(+b.dataset.i,1);save();renderCart();});
+  $$("[data-rm]",body).forEach(b=>b.onclick=()=>{TS.track("cart_removed",{fit:state.cart[+b.dataset.rm].key});state.cart.splice(+b.dataset.rm,1);save();renderCart();});
+  $("#checkout").onclick=()=>openEarly();
+  bindClose();
+}
+function bindClose(){ $$("[data-close-cart]").forEach(e=>e.onclick=()=>document.body.classList.remove("cart-open")); }
+$$("[data-open-cart]").forEach(b=>b.onclick=()=>{renderCart();document.body.classList.add("cart-open");TS.track("cart_opened",{items:state.cart.reduce((a,l)=>a+l.qty,0)});});
+
+/* ---------- "You're early" checkout message + email capture ---------- */
+const cartSummary = ()=>({cart:state.cart.map(l=>l.qty+"x "+l.key).join(", "), cart_items:state.cart.reduce((a,l)=>a+l.qty,0), cart_value:state.cart.reduce((a,l)=>a+l.qty,0)*PRICE});
+const validEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+function bindLeadForm(form, build, done){
+  form.onsubmit = async e=>{
+    e.preventDefault();
+    const email = form.email.value.trim(), err = $(".lead-err", form);
+    if(form.website && form.website.value) { done(); return; }           // bot filled the hidden field
+    if(!validEmail(email)){ err.textContent = "Please enter a valid email."; err.hidden = false; form.email.focus(); return; }
+    err.hidden = true; $("button", form).disabled = true;
+    await TS.lead({email, ...build()});
+    done();
+  };
+}
+function openEarly(){
+  const c = cartSummary();
+  TS.track("checkout_clicked", c);
+  TS.meta("track", "InitiateCheckout", {value:c.cart_value, currency:"USD", num_items:c.cart_items});
+  $("#earlyBody").innerHTML = `<h2 id="earlyT">You're early.</h2>
+    <p>Tidy Spot isn't shipping yet. Leave your email and we'll let you know the moment it's ready, at the $59 launch price.</p>
+    <form id="ef" novalidate><div class="lead-row"><input type="email" name="email" required placeholder="Email" autocomplete="email" aria-label="Email"><button class="btn">Let me know</button></div>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="lead-err" hidden></div>
+    <div class="fine">We'll only email you about Tidy Spot. <a href="#/privacy" data-close-early>Privacy</a></div></form>`;
+  $("#early").classList.add("on");
+  setTimeout(()=>$("#ef input[type=email]").focus(), 50);
+  bindLeadForm($("#ef"), ()=>({source:"checkout", product:"model-y-3", make:"Tesla", model:state.cart.map(l=>l.key).join(" + "), year:"", fit:state.cart.map(l=>l.key).join(" + "), ...cartSummary()}), ()=>{
+    $("#earlyBody").innerHTML = `<h2>You're on the list.</h2><p>Thanks. We'll email you as soon as Tidy Spot is ready to ship.</p><button class="btn" data-close-early>Keep looking</button>`;
+    bindEarlyClose();
+  });
+  bindEarlyClose();
+}
+function bindEarlyClose(){ $$("[data-close-early]").forEach(b=>b.onclick=()=>{ $("#early").classList.remove("on"); TS.track("early_message_closed"); }); }
+$("#early").addEventListener("click", e=>{ if(e.target.id==="early"){ $("#early").classList.remove("on"); TS.track("early_message_closed"); } });
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.body.classList.remove("cart-open");$("#early").classList.remove("on");}});
+
+function bind3D(){
+  $$("model-viewer").forEach(mv=>{
+    if(mv._tracked) return; mv._tracked = true;
+    const where = mv.closest(".im3d") ? "home" : "product";
+    mv.addEventListener("camera-change", e=>{ if(e.detail && e.detail.source==="user-interaction") TS.track("3d_interacted", {where}, {once:where}); });
+    const ar = mv.querySelector("[slot=ar-button]"); if(ar) ar.addEventListener("click", ()=>TS.track("ar_clicked", {where}));
+  });
+}
+// FAQ and product-page accordions ("toggle" doesn't bubble, so listen in the capture phase)
+document.addEventListener("toggle", e=>{
+  const d = e.target; if(!(d instanceof HTMLDetailsElement) || !d.open) return;
+  const q = (d.querySelector("summary")||{}).textContent || "";
+  TS.track(d.closest(".faq") ? "faq_opened" : "accordion_opened", {question:q, product:location.hash.startsWith("#/product") ? state.slug : ""});
+}, true);
+
+/* ---------- router ---------- */
+function route(){
+  const h = location.hash.replace(/^#/,"") || "/";
+  $("#mnav").classList.remove("on"); document.body.classList.remove("cart-open");
+  const app = $("#app");
+  let scrollTo = null;
+  state.car = JSON.parse(sessionStorage.getItem("ts_car")||"null") || {make:"Tesla", model:"", year:""};
+  if(h.startsWith("/product")){ const parts = h.split("/"); state.slug = parts[2] || "model-y-3";
+    { const pg = productBySlug(state.slug);
+      const wrongCar = carComplete() && productFor(state.car)!==state.slug;
+      const wrongMake = state.slug==="rivian" ? state.car.make!=="Rivian" : state.car.make==="Rivian";
+      if(pg.soon && (wrongCar || wrongMake)){ state.car = {make: state.slug==="rivian"?"Rivian":"Tesla", model:"", year:""}; } }
+    if(parts[3]==="model-3") state.fitModel="Model 3"; else if(parts[3]==="model-y") state.fitModel="Model Y"; else if(state.car.model==="Model 3"||state.car.model==="Model Y") state.fitModel=state.car.model; state.gi=0; const pr=productBySlug(state.slug); app.innerHTML = viewProduct(state.slug); document.title="Tidy Spot Trash Can with Organizer Tray for "+plain(pr.label); }
+  else if(h==="/shop"){ app.innerHTML = viewShop(); document.title="Shop · Tidy Spot"; }
+  else if(h==="/faq"){ app.innerHTML = viewFAQ(); document.title="FAQ · Tidy Spot"; }
+  else if(h==="/shipping"){ app.innerHTML = viewShipping(); document.title="Shipping · Tidy Spot"; }
+  else if(h==="/returns"){ app.innerHTML = viewReturns(); document.title="Returns · Tidy Spot"; }
+  else if(h==="/privacy"){ app.innerHTML = viewPrivacy(); document.title="Privacy · Tidy Spot"; }
+  else { app.innerHTML = viewHome(); if(h==="/features") scrollTo="features"; document.title="Tidy Spot · A spot for your trash, so your car stays tidy."; }
+  bindSelectors(); renderBuy(); stickyATC(); renderGallery(); bindSoonForm(); bind3D();
+  TS.pageview();
+  if(h.startsWith("/product")){ const pr = productBySlug(state.slug);
+    TS.track("product_viewed", {product:pr.slug, product_label:plain(pr.label), available:!pr.soon, fit:pr.soon ? "" : (state.fitModel||"Model Y")});
+    TS.meta("track", "ViewContent", {content_ids:[pr.slug], content_name:plain(pr.label), content_type:"product", content_category: pr.soon ? "coming_soon" : "available", value: pr.soon ? 0 : PRICE, currency:"USD"}); }
+  if(scrollTo){ setTimeout(()=>document.getElementById(scrollTo).scrollIntoView({behavior:"smooth"}),30); } else window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", route);
+$("#burger").onclick=e=>{ e.stopPropagation(); const m=$("#mnav"); m.style.top=($(".hdr").getBoundingClientRect().bottom+8)+"px"; m.classList.toggle("on"); };
+document.addEventListener("click",e=>{ const m=$("#mnav"); if(m.classList.contains("on") && !m.contains(e.target)) m.classList.remove("on"); });
+addEventListener("scroll",()=>$("#mnav").classList.remove("on"),{passive:true});
+route(); renderCart();
+</script>
+</body>
+</html>
