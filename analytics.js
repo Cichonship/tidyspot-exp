@@ -4,7 +4,7 @@ const CONFIG = {
   posthogKey: "phc_mPYCXdPpEWsaViACvagaBXy5QwZ9n6T8sfMb6ubFhVhz",                          // PostHog project API key, starts with phc_
   posthogHost: "https://us.i.posthog.com", // US region
   metaPixelId: "",                         // Meta Events Manager > dataset (pixel) ID
-  leadEndpoint: "",                        // Google Apps Script web app URL (see apps-script/README)
+  leadEndpoint: "https://script.google.com/macros/s/AKfycbzBZWiKxF-9U3XD4dtSYLdE-1CRZyASLH89lWKMO5JnuMuc-68LLRpawvrxttO9_ome/exec", // Google Apps Script web app URL (see apps-script/README)
   contactEmail: "tabhopapp@gmail.com"       // shown on the privacy page, e.g. hello@yourdomain.com
 };
 
