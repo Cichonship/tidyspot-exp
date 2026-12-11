@@ -47,6 +47,8 @@ const CONFIG = {
         autocapture: true,            // every click
         enable_heatmaps: true,
         session_recording: { maskAllInputs: true },
+        // Pages are hash routes (#/product/...), so report the route as the path. Otherwise every page shows up as "/".
+        before_send: e => { if(e && e.properties){ e.properties.$pathname = (location.hash.replace(/^#/, "") || "/").split("?")[0]; } return e; },
         loaded: p => { p.register(base); if(debug) p.debug(); }
       });
       phReady = true; phQueue.splice(0).forEach(([fn,args])=>window.posthog[fn](...args));
