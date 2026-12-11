@@ -57,7 +57,8 @@ Put a real address in `contactEmail`. It appears on the privacy page.
 ## Testing
 
 - `?debug=1` shows a live panel of every event in the bottom-left corner, and logs them to the browser console. `?debug=0` turns it off.
-- `?internal=1` marks your own browser, so your visits are tagged `internal` and skipped by the Meta pixel. Do this once on every device you test with. `?internal=0` clears it.
+- `?internal=1` marks your own browser, so your visits are tagged `internal` and can be filtered out in PostHog. The Meta pixel still fires, so you can check it with Meta Pixel Helper. Do this once on every device you test with. `?internal=0` clears it.
+- With `?debug=1`, the panel also lists every Meta pixel event as it fires (lines starting with `meta`).
 - Run a test signup and check that a row appears in the sheet.
 
 ## Events
