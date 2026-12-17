@@ -134,18 +134,21 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px
 .crumbs a{text-decoration:none}
 .pdp{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;padding-bottom:70px;align-items:start}
 .gal{position:sticky;top:96px}
-.gal .main{position:relative;border-radius:24px;overflow:hidden;background:var(--stone);aspect-ratio:1/1}
+.gal .main{position:relative;border-radius:24px;overflow:hidden;background:var(--stone);aspect-ratio:4/5}
 .gal .main img{width:100%;height:100%;object-fit:cover}
 .gal .cap{position:absolute;left:22px;top:20px;right:22px}
 .gal .cap b{display:block;font-size:22px;font-weight:600}
 .gal .cap span{font-size:15px;color:var(--grey)}
 .gal .cap span strong{color:var(--char)}
+.gal .cap.on-photo{left:0;top:0;right:0;padding:20px 22px 60px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0));color:#fff}
+.gal .cap.on-photo span,.gal .cap.on-photo span strong{color:rgba(255,255,255,.92)}
 .gal .arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:18px}
 .gal .prev{left:14px}.gal .next{right:14px}
-.thumbs{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:10px}
+.thumbs{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-top:10px}
 .thumbs button{padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;background:var(--stone)}
 .thumbs button[aria-current=true]{border-color:var(--char)}
 .thumbs img{mix-blend-mode:multiply;filter:brightness(1.045);aspect-ratio:1/1;object-fit:cover}
+.thumbs img.ph{mix-blend-mode:normal;filter:none}
 .thumbs button{position:relative}
 .thumbs .b3d{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center}
 .thumbs .b3d span{background:#fff;color:var(--char);font-size:11px;font-weight:800;padding:3px 7px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
@@ -413,11 +416,12 @@ const carName = c => (c.make==="Tesla" ? "" : c.make+" ") + c.year + " " + c.mod
 const carNameYearFirst = c => c.year + " " + (c.make==="Tesla" ? "" : c.make+" ") + c.model;
 
 const GALLERY = [
-  {img:"p01.jpg?v=dec4b", h:"", s:""},
-  {model:true, img:"p01.jpg?v=dec4b", h:"", s:""},
-  {img:"p03.jpg?v=dec4b", h:"A spot for your trash.", s:"Wrappers, tissues and receipts go <strong>right in</strong>."},
-  {img:"p04.jpg?v=dec4b", h:"Easy to empty.", s:"<strong>Lift it out</strong>, empty it, put it back."},
-  {img:"p02.jpg?v=dec4b", h:"A tray for what you reach for most.", s:"AirPods, sunglasses, key card, <strong>in reach but out of sight</strong>."},
+  {img:"c1.jpg?v=dec17", photo:true, h:"", s:""},
+  {model:true, img:"c1.jpg?v=dec17", photo:true, h:"", s:""},
+  {img:"c2.jpg?v=dec17", photo:true, h:"", s:""},
+  {img:"c3.jpg?v=dec17", photo:true, h:"Easy to empty.", s:"<strong>Lift it out</strong>, empty it, put it back."},
+  {img:"c4.jpg?v=dec17", photo:true, h:"", s:""},
+  {img:"c5.jpg?v=dec17", photo:true, h:"A tray for what you reach for most.", s:"AirPods, sunglasses, key card, <strong>in reach but out of sight</strong>."},
   {fit:true, h:"Check your Tesla.", s:"Made for the <strong>Model Y 2021–2024</strong> and <strong>Model 3 2021–2023</strong> console."},
   {img:"p07.jpg?v=dec4b", h:"", s:""},
   {img:"p08.jpg?v=dec4b", h:"", s:""}
@@ -742,10 +746,10 @@ function renderGallery(){
       ? `<model-viewer src="models/tidy-spot.glb?v=1" alt="Tidy Spot 3D model. Drag to spin." camera-controls auto-rotate rotation-per-second="18deg" auto-rotate-delay="2500" interaction-prompt="none" camera-orbit="235deg 52deg 0.64m" min-camera-orbit="auto 0deg 0.3m" max-camera-orbit="auto 92deg 0.9m" shadow-intensity="1" shadow-softness="0.9" environment-image="neutral" exposure="1.05" touch-action="pan-y" ar ar-modes="webxr scene-viewer quick-look"><div slot="progress-bar"></div><button slot="ar-button" class="ar3d">View in your space</button></model-viewer><div class="hint3d">Drag to spin · Pinch to zoom</div>`
       : g.fit
       ? `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:40px"><img class="mul" src="img/p05.jpg?v=dec4b" style="width:70%;height:auto"></div>`
-      : `<img class="mul" src="img/${g.img}" alt="">`)
-    + (g.h?`<div class="cap"><b>${g.h}</b><span>${g.s}</span></div>`:"")
+      : `<img ${g.photo?"":'class="mul" '}src="img/${g.img}" alt="">`)
+    + (g.h?`<div class="cap${g.photo&&!g.model?" on-photo":""}"><b>${g.h}</b><span>${g.s}</span></div>`:"")
     + `<button class="arrow prev" aria-label="Previous">‹</button><button class="arrow next" aria-label="Next">›</button>`;
-  th.innerHTML = GALLERY.map((x,i)=>`<button aria-current="${i===state.gi}" data-i="${i}" ${x.model?'aria-label="3D view"':''}>${x.model?'<span class="b3d"><span>3D</span></span>':''}<img ${x.fit?'class="mul" src="img/p05.jpg?v=dec4b" style="object-fit:contain;padding:6px"':`src="img/${x.img}"`} alt=""></button>`).join("");
+  th.innerHTML = GALLERY.map((x,i)=>`<button aria-current="${i===state.gi}" data-i="${i}" ${x.model?'aria-label="3D view"':''}>${x.model?'<span class="b3d"><span>3D</span></span>':''}<img ${x.fit?'class="mul" src="img/p05.jpg?v=dec4b" style="object-fit:contain;padding:6px"':`${x.photo?'class="ph" ':''}src="img/${x.img}"`} alt=""></button>`).join("");
   const slideName = i => GALLERY[i].model ? "3d" : GALLERY[i].fit ? "fit" : GALLERY[i].img.split("?")[0];
   const go = (i, how)=>{ state.gi=i; TS.track("gallery_viewed", {slide:slideName(i), index:i, how}); renderGallery(); };
   $$("button[data-i]",th).forEach(b=>b.onclick=()=>go(+b.dataset.i, "thumb"));
